@@ -43,6 +43,27 @@ public class TreeUpadared
         min = Math.min(root.data, min);
         return min;
     }
+    
+    public static int getCountOfNodes(TreeNode root)
+    {
+        if(root == null)
+            return 0;
+
+        int leftSubTreeCount = getCountOfNodes(root.left);
+        int rightSubTreeCount =  getCountOfNodes(root.right);
+
+        int myOwnCount = 1;
+
+        int totalCount = myOwnCount + leftSubTreeCount + rightSubTreeCount;
+        return totalCount;
+    }
+
+    public static int getCodeBadCount(TreeNode root)
+    {
+        if(root == null) return 0;
+        return getCodeBadCount(root.left) + getCodeBadCount(root.right) + 1;
+    }
+
 
     public static void main(String[] args) 
     {
