@@ -43,7 +43,7 @@ public class TreeUpadared
         min = Math.min(root.data, min);
         return min;
     }
-    
+
     public static int getCountOfNodes(TreeNode root)
     {
         if(root == null)
@@ -64,6 +64,28 @@ public class TreeUpadared
         return getCodeBadCount(root.left) + getCodeBadCount(root.right) + 1;
     }
 
+    public static void postOrderPrintTree(TreeNode root)
+    {
+        if(root == null)
+            return ;
+
+        //recurcive call
+        postOrderPrintTree(root.left);
+        postOrderPrintTree(root.right);
+        System.out.print(root.data+" ");
+        
+    }
+
+    public static void inOrderPrintTree(TreeNode root)
+    {
+        if(root == null)
+            return ;
+        
+        //recurcive call
+        inOrderPrintTree(root.left);
+        System.out.print(root.data+" ");
+        inOrderPrintTree(root.right);
+    }
 
     public static void main(String[] args) 
     {
