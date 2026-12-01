@@ -2,10 +2,10 @@ package DSAProblems;
 
 public class RameshwarmCafe
 {
-    public static int rameshwaramCafeSeating(int time)
+    /*public static int rameshwaramCafeSeating(int time)
     {
         
-    }
+    }*/
 
 
 
@@ -16,7 +16,7 @@ public class RameshwarmCafe
 
         for(int i = 0; i < time.length; i++)
         {
-            
+
             departTime[i] = time[i] + 10;
         }
         
