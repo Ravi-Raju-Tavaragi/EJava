@@ -54,6 +54,28 @@ public class TrainArvlDep
 
         int minPlatformCount = minimumPlatformRequired(arrival, depart);
         System.out.println("minimum number of platform required is - "+minPlatformCount);
+
+
+
+        //cafe problem
+        int[] time = {600, 600, 601, 601, 615, 616, 616, 616, 617, 617};
+        int[] departTime = new int[time.length];
+
+        for(int i = 0; i < time.length; i++)
+        {
+            time[i] = departTime[i];
+            int hrs = departTime[i] / 100;
+            int min = departTime[i] % 100;
+            min = min + 10;
+            hrs = hrs + min / 60;
+            min = min % 10;
+            departTime[i] = hrs * 100 + min;
+            departTime[i] = departTime[i];
+
+        }
+
+        int minSeat = minimumPlatformRequired(time, departTime);
+        System.out.println(minSeat);
     }
     
 }
