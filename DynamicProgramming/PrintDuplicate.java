@@ -43,31 +43,35 @@ public class PrintDuplicate
 
 
     //without using extra array
+    
     public static void duplicateWithoutUsingExtraArray(int[] array)
     {
         for(int i = 0; i < array.length; i++)
         {
             int value = array[i];
 
-            if(array[value] == (array[i] * -1))
+            // Convert negative value into positive
+            if(value < 0)
             {
-                System.out.print(value+" ");
+                value = value * -1;
+            }
+
+            if(array[value] < 0)
+            {
+                System.out.print(value + " ");
             }
             else
             {
-                if(array[value] == (array[i] * -1 * -1))
-                {
-                    array[value] = array[i] * -1;
-                }
-                array[value] = array[i] * -1;
+                array[value] = array[value] * -1;
             }
         }
     }
 
 
+
     public static void main(String[] args) 
     {
-        int[] array = {1, 1, 2, 2, 4, 4, 5, 3, 6, 6, 6, 6, 3};
+        int[] array = {1, 1, 2, 2, 4, 0, 0, 0, 4, 3};
         printDuplicate(array);
         System.out.println();
 
