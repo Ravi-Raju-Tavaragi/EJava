@@ -23,7 +23,7 @@ public class PrintDuplicate
 
     }
 
-    //without using array
+    //using boolean array
     public static void findDuplicateUsingBoolean(int[] array)
     {
         boolean frequency[] = new boolean[array.length + 1];
@@ -42,13 +42,39 @@ public class PrintDuplicate
     }
 
 
+    //without using extra array
+    public static void duplicateWithoutUsingExtraArray(int[] array)
+    {
+        for(int i = 0; i < array.length; i++)
+        {
+            int value = array[i];
+
+            if(array[value] == (array[i] * -1))
+            {
+                System.out.print(value+" ");
+            }
+            else
+            {
+                if(array[value] == (array[i] * -1 * -1))
+                {
+                    array[value] = array[i] * -1;
+                }
+                array[value] = array[i] * -1;
+            }
+        }
+    }
+
+
     public static void main(String[] args) 
     {
-        int[] array = {0, 0, 1, 0, 1, 2, 2, 4, 4, 5, 3, 6, 6, 6, 6, 3};
+        int[] array = {1, 1, 2, 2, 4, 4, 5, 3, 6, 6, 6, 6, 3};
         printDuplicate(array);
         System.out.println();
 
         findDuplicateUsingBoolean(array);
+        System.out.println();
+
+        duplicateWithoutUsingExtraArray(array);
 
     }
     
