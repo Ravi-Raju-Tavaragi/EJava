@@ -23,11 +23,32 @@ public class PrintDuplicate
 
     }
 
+    //without using array
+    public static void findDuplicateUsingBoolean(int[] array)
+    {
+        boolean frequency[] = new boolean[array.length + 1];
+
+        for(int i = 0; i < array.length; i++)
+        {
+            int value = array[i];
+
+            if(frequency[value] == true)
+            {
+                System.out.print(value+" ");
+            }
+
+            frequency[value] = true;
+        }
+    }
+
 
     public static void main(String[] args) 
     {
-        int[] array = {0, 1, 0, 1, 2, 2, 3};
+        int[] array = {0, 0, 1, 0, 1, 2, 2, 4, 4, 5, 3, 6, 6, 6, 6, 3};
         printDuplicate(array);
+        System.out.println();
+
+        findDuplicateUsingBoolean(array);
 
     }
     
