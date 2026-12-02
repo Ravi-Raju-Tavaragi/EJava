@@ -70,8 +70,6 @@ public class TrainArvlDep
             hrs = hrs + min / 60;
             min = min % 10;
             departTime[i] = hrs * 100 + min;
-            departTime[i] = departTime[i];
-
         }
 
         int minSeat = minimumPlatformRequired(time, departTime);
