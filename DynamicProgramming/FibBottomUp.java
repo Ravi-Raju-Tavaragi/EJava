@@ -21,7 +21,7 @@ public class FibBottomUp
     public static int climbSteps(int[] array, int steps)
     {
         if(steps <= 1)
-            return steps;
+            return 1;
 
         array[0] = 1;
         array[1] = 1;
@@ -37,12 +37,12 @@ public class FibBottomUp
 
     public static void main(String[] args) 
     {
-        int array[] = new int[7];
+        int array[] = new int[6001];
         int n = 6;
-        int stairs = 5;
+        int stairs = 6000;
 
         System.out.println(fibBottomUp(array, n));
-        System.out.println(climbSteps(array, stairs) + " steps required");
+        System.out.println(climbSteps(array, stairs) + " ways required");
         
     }
     
