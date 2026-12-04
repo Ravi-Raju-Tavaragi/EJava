@@ -14,5 +14,38 @@ package CircularQueue;
 
 public class CircularQueue
 {
-    
+    int size;
+    int front;
+    int rear;
+    int[] queue;
+
+    // constructor creates a circular queue
+    // initially front = 0 rear = 0
+    // bcz queue is empty front == rear
+    public CircularQueue(int size)
+    {
+        this.size = size;
+        queue = new int[size];
+        front = 0;
+        rear = 0;
+    }
+
+    // check queue is full
+    // Q becomes full when next posn rear becomes front
+    public boolean isFull()
+    {
+        return (rear + 1) % size == front;
+    }
+
+    // check if empty
+    // queue is empty when front == rear
+    public boolean isEmpty()
+    {
+        return front == rear;
+    }
+
+    // insert element
+    // check queue is full
+    // move rear one step 
+    // insert element
 }
