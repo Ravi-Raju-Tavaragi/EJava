@@ -56,6 +56,56 @@ public class CircularQueue
             return ;
         }
 
-        
+        rear = (rear + 1) % size;
+        queue[rear] = value;
+    }
+
+    // delete element
+    // check queue is empty
+    // move front one step 
+    // return removed element
+    public int deQueue()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+
+        front = (front + 1) % size;
+
+        return queue[front];
+    }
+
+    // return front element
+    public int peek()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+
+        return queue[(front + 1) % size];
+    }
+
+    //display
+    public void display()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return ;
+        }
+
+        int i = (front + 1) % size;
+
+        do
+        {
+            System.out.print(queue[i] + " ");
+            i = (i + 1) % size;
+        } while(i != (rear + 1) % size);
+
+        System.out.println();
     }
 }
