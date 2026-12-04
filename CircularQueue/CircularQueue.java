@@ -48,4 +48,14 @@ public class CircularQueue
     // check queue is full
     // move rear one step 
     // insert element
+    public void enQueue(int value)
+    {
+        if(isFull())
+        {
+            System.out.println("Queue is full");
+            return ;
+        }
+
+        
+    }
 }
