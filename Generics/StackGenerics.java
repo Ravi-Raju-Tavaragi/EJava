@@ -34,7 +34,7 @@ public class StackGenerics<T> {
         T value = (T) values[top];
         values[top--] = null;
         return value;
-        s.top--;
+        top--;
         return this.values[index];
     }
 }
