@@ -1,7 +1,6 @@
 package Generics;
 
-public class StackGenerics
-{
+public class StackGenerics<T> {
     private int top = -1;
     private final Object[] values;
 
