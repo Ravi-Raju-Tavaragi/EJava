@@ -18,8 +18,6 @@ public class TestNewStack
         stk.push(60);
         
         stk.print();
-
-
         
     }
     
