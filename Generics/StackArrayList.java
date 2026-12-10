@@ -28,4 +28,23 @@ public class StackArrayList
 
         stack.removeLast();
     }
+
+    public int peek()
+    {
+        if(stack.isEmpty())
+        {
+            System.out.println("Stack is empty");
+            return -1;
+        }
+
+        return stack.getLast();
+    }
+
+    public void display()
+    {
+        for (Integer selement : stack) 
+        {
+            System.out.print(selement + " ");
+        }
+    }
 }
