@@ -3,8 +3,8 @@ package Generics;
 
 public class StackGenerics<T> {
 
-    private int top = -1;
-    private final Object[] values;
+    int top = -1;
+    final Object[] values;
 
     public StackGenerics(int sizeOfStack) {
 
