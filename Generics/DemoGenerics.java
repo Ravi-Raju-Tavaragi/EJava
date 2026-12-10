@@ -1,6 +1,6 @@
 package Generics;
 
-public class DemoGenerics {
+public class DemoGenerics <a> {
     public static void main(String[] args) {
         StackGenerics<Integer> mystack = new StackGenerics<>(10);
         
