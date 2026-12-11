@@ -6,20 +6,79 @@ import java.util.Stack;
 
 public class ImpQueueUsgStack
 {
-    public static void enQueue(int value)
-    {
-        Deque<Integer> myqueue = new ArrayDeque<>();
-        Stack<Integer> mystack1 = new Stack<>();
+    Deque<Integer> addStack = new ArrayDeque<>();
+    Deque<Integer> removeStack = new ArrayDeque<>();
 
-        mystack1 = myqueue.push(value);
+    public void enQueue(Integer data)
+    {
+        addStack.push(data);
     }
 
-
-
-
-    public static void main(String[] args) 
+    public Integer deQueue()
     {
-        
+        if(addStack.isEmpty() && removeStack.isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -100;
+        }
+
+        int pop;
+
+        if(!(removeStack.isEmpty()))
+        {
+            pop = removeStack.pop();
+            return pop;
+        }
+
+        while(!(addStack.isEmpty())) 
+        {
+            removeStack.push(addStack.pop());
+        }
+
+        pop = removeStack.pop();
+        return pop;
+
+    }
+
+    public Integer peek()
+    {
+        if(addStack.isEmpty() && removeStack.isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -100;
+        }
+
+        if(!(removeStack.isEmpty()))
+        {
+           return removeStack.peek();
+        }
+
+        while(!(addStack.isEmpty())) 
+        {
+            removeStack.push(addStack.pop());
+        }
+
+        return removeStack.peek();
+    } 
+
+    public void disPlay()
+    {
+        if(addStack.isEmpty() && removeStack.isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return ;
+        }
+
+        if(!(removeStack.isEmpty()))
+        {
+           System.out.println(removeStack);
+        }
+
+        while(!(addStack.isEmpty())) 
+        {
+            removeStack.push(addStack.pop());
+        }
+        System.out.println(removeStack);
     }
     
 }
