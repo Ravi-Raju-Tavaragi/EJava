@@ -26,11 +26,6 @@ The number of nodes in the list is sz.
 1 <= n <= sz
  */
 package DSAProblems;
-
-import QueueLinkedList.Node;
-
-public class RemoveNthNodeFromEnd
-{
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -42,6 +37,18 @@ public class RemoveNthNodeFromEnd
  * }
  */
   
+    class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class RemoveNthNode {
+
     public Node removeNthFromEnd(Node head, int n) {
 
         Node dummy = new Node(0);
@@ -67,11 +74,37 @@ public class RemoveNthNodeFromEnd
         return dummy.next;
     }
 
+    // Display linked list
+    public void display(Node head) {
+        Node current = head;
 
-    public static void main(String[] args) 
-    {
+        while (current != null) {
+            System.out.print(current.data + " -> ");
+            current = current.next;
+        }
 
-        
+        System.out.println("null");
     }
-    
+
+    public static void main(String[] args) {
+
+        RemoveNthNode obj = new RemoveNthNode();
+
+        // Create linked list
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+
+        System.out.println("Original Linked List:");
+        obj.display(head);
+
+        int n = 2;
+
+        head = obj.removeNthFromEnd(head, n);
+
+        System.out.println("After Removing " + n + "th Node From End:");
+        obj.display(head);
+    }
 }
