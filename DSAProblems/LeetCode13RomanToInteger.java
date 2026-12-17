@@ -75,7 +75,7 @@ public class LeetCode13RomanToInteger
         return result;
     }
 
-    public int getValue(char ch) {
+    public static  int getValue(char ch) {
 
         switch (ch) {
 
@@ -94,25 +94,35 @@ public class LeetCode13RomanToInteger
 
     public static void main(String[] args) 
     {
-        Solution obj = new Solution();
-
         String s1 = "III";
-        System.out.println(obj.romanToInt(s1));  // 3
+        System.out.println(s1);
+        System.out.println(romanToInt(s1));  // 3
+        System.out.println();
 
         String s2 = "LVIII";
-        System.out.println(obj.romanToInt(s2)); // 58
+        System.out.println(s2);
+        System.out.println(romanToInt(s2)); // 58
+        System.out.println();
 
         String s3 = "MCMXCIV";
-        System.out.println(obj.romanToInt(s3)); // 1994
+        System.out.println(s3);
+        System.out.println(romanToInt(s3)); // 1994
+        System.out.println();
 
         String s4 = "IV";
-        System.out.println(obj.romanToInt(s4)); // 4
+        System.out.println(s4);
+        System.out.println(romanToInt(s4)); // 4
+        System.out.println();
 
         String s5 = "IX";
-        System.out.println(obj.romanToInt(s5)); // 9
+        System.out.println(s5);
+        System.out.println(romanToInt(s5)); // 9
+        System.out.println();
 
         String s6 = "CDXLIV";
-        System.out.println(obj.romanToInt(s6)); // 444
+        System.out.println(s6);
+        System.out.println(romanToInt(s6)); // 444
+        System.out.println();
     }
     
 }
