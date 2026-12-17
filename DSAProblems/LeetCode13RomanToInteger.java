@@ -48,7 +48,7 @@ package DSAProblems;
 
 public class LeetCode13RomanToInteger
 {
-    public int romanToInt(String s) {
+    public static int romanToInt(String s) {
 
         int result = 0;
 
@@ -94,7 +94,25 @@ public class LeetCode13RomanToInteger
 
     public static void main(String[] args) 
     {
-        
+        Solution obj = new Solution();
+
+        String s1 = "III";
+        System.out.println(obj.romanToInt(s1));  // 3
+
+        String s2 = "LVIII";
+        System.out.println(obj.romanToInt(s2)); // 58
+
+        String s3 = "MCMXCIV";
+        System.out.println(obj.romanToInt(s3)); // 1994
+
+        String s4 = "IV";
+        System.out.println(obj.romanToInt(s4)); // 4
+
+        String s5 = "IX";
+        System.out.println(obj.romanToInt(s5)); // 9
+
+        String s6 = "CDXLIV";
+        System.out.println(obj.romanToInt(s6)); // 444
     }
     
 }
