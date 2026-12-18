@@ -86,8 +86,27 @@ public class LeetCode225ImplementStackUsingQueue
     */
     public static void main(String[] args) 
     {
+        LeetCode225ImplementStackUsingQueue stack =
+                new LeetCode225ImplementStackUsingQueue();
 
-        
+        stack.push(1);
+        stack.push(2);
+
+        System.out.println("Top: " + stack.top());
+
+        stack.push(3);
+
+        System.out.println("Top: " + stack.top());
+
+        System.out.println("Pop: " + stack.pop());
+
+        System.out.println("Is Empty: " + stack.empty());
+
+        System.out.println("Pop: " + stack.pop());
+
+        System.out.println("Pop: " + stack.pop());
+
+        System.out.println("Is Empty: " + stack.empty());
     }
     
 }
