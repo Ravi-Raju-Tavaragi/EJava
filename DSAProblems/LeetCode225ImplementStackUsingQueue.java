@@ -39,8 +39,51 @@ All the calls to pop and top are valid.
 
 package DSAProblems;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class LeetCode225ImplementStackUsingQueue
 {
+    Queue<Integer> queue1 = new LinkedList<>();
+    Queue<Integer> queue2 = new LinkedList<>();
+
+    // Push element onto stack
+    public void push(int x) {
+
+        queue2.offer(x);
+
+        while (!queue1.isEmpty()) {
+            queue2.offer(queue1.poll());
+        }
+
+        Queue<Integer> temp = queue1;
+        queue1 = queue2;
+        queue2 = temp;
+    }
+
+    // Remove and return top element
+    public int pop() {
+        return queue1.poll();
+    }
+
+    // Return top element
+    public int top() {
+        return queue1.peek();
+    }
+
+    // Check whether stack is empty
+    public boolean empty() {
+        return queue1.isEmpty();
+    }
+
+    /**
+     * Your MyStack object will be instantiated and called as such:
+     * MyStack obj = new MyStack();
+     * obj.push(x);
+     * int param_2 = obj.pop();
+     * int param_3 = obj.top();
+     * boolean param_4 = obj.empty();
+    */
     public static void main(String[] args) 
     {
 
