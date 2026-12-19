@@ -26,12 +26,38 @@ strs[i] consists of lowercase English letters.
 
 package DSAProblems;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+
 public class LeetCode49GroupAnagrams
 {
+    public List<List<String>> groupAnagrams(String[] strs) 
+    {
+        HashMap<String, List<String>> map = new HashMap<>();
+
+        for (String word : strs) {
+
+            char[] characters = word.toCharArray();
+
+            Arrays.sort(characters);
+
+            String key = new String(characters);
+
+            if (!map.containsKey(key)) {
+                map.put(key, new ArrayList<>());
+            }
+
+            map.get(key).add(word);
+        }
+
+        return new ArrayList<>(map.values());
+    }
+
     public static void main(String[] args) 
     {
-
-        
+       
     }
     
 }
