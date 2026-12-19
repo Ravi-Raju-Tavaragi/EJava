@@ -57,7 +57,13 @@ public class LeetCode49GroupAnagrams
 
     public static void main(String[] args) 
     {
-       
+        LeetCode49GroupAnagrams obj = new LeetCode49GroupAnagrams();
+
+        String[] strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+        List<List<String>> result = obj.groupAnagrams(strs);
+
+        System.out.println(result);
     }
     
 }
