@@ -23,8 +23,68 @@ Follow up: Your algorithm's time complexity must be better than O(n log n), wher
 */
 package DSAProblems;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class LeetCode347TopKFrequentElement
 {
+    public static int[] topKFrequent(int[] nums, int k)
+    {
+        // Step 1: Count frequency using HashMap
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for(int i = 0; i < nums.length; i++)
+        {
+            if(map.containsKey(nums[i]))
+            {
+                map.put(nums[i], map.get(nums[i]) + 1);
+            }
+            else
+            {
+                map.put(nums[i], 1);
+            }
+        }
+
+        // Step 2: Create buckets based on frequency
+        ArrayList<Integer>[] buckets =
+                new ArrayList[nums.length + 1];
+
+        for(int number : map.keySet())
+        {
+            int frequency = map.get(number);
+
+            if(buckets[frequency] == null)
+            {
+                buckets[frequency] = new ArrayList<>();
+            }
+
+            buckets[frequency].add(number);
+        }
+
+        // Step 3: Collect k most frequent elements
+        int[] result = new int[k];
+        int index = 0;
+
+        for(int i = buckets.length - 1; i >= 0; i--)
+        {
+            if(buckets[i] != null)
+            {
+                for(int number : buckets[i])
+                {
+                    result[index] = number;
+                    index++;
+
+                    if(index == k)
+                    {
+                        return result;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
 
 
 
