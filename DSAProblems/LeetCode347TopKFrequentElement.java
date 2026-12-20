@@ -29,62 +29,58 @@ import java.util.HashMap;
 public class LeetCode347TopKFrequentElement
 {
     public static int[] topKFrequent(int[] nums, int k)
+{
+    // Step 1: Count frequency using HashMap
+    HashMap<Integer, Integer> map = new HashMap<>();
+
+    for(int i = 0; i < nums.length; i++)
     {
-        // Step 1: Count frequency using HashMap
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        for(int i = 0; i < nums.length; i++)
+        if(map.containsKey(nums[i]))
         {
-            if(map.containsKey(nums[i]))
-            {
-                map.put(nums[i], map.get(nums[i]) + 1);
-            }
-            else
-            {
-                map.put(nums[i], 1);
-            }
+            map.put(nums[i], map.get(nums[i]) + 1);
         }
-
-        // Step 2: Create buckets based on frequency
-        ArrayList<Integer>[] buckets =
-                new ArrayList[nums.length + 1];
-
-        for(int number : map.keySet())
+        else
         {
-            int frequency = map.get(number);
-
-            if(buckets[frequency] == null)
-            {
-                buckets[frequency] = new ArrayList<>();
-            }
-
-            buckets[frequency].add(number);
+            map.put(nums[i], 1);
         }
-
-        // Step 3: Collect k most frequent elements
-        int[] result = new int[k];
-        int index = 0;
-
-        for(int i = buckets.length - 1; i >= 0; i--)
-        {
-            if(buckets[i] != null)
-            {
-                for(int number : buckets[i])
-                {
-                    result[index] = number;
-                    index++;
-
-                    if(index == k)
-                    {
-                        return result;
-                    }
-                }
-            }
-        }
-
-        return result;
     }
 
+    // Step 2: Create buckets
+    ArrayList<ArrayList<Integer>> buckets = new ArrayList<>();
+
+    for(int i = 0; i <= nums.length; i++)
+    {
+        buckets.add(new ArrayList<>());
+    }
+
+    // Step 3: Place numbers into frequency buckets
+    for(int number : map.keySet())
+    {
+        int frequency = map.get(number);
+
+        buckets.get(frequency).add(number);
+    }
+
+    // Step 4: Collect k most frequent elements
+    int[] result = new int[k];
+    int index = 0;
+
+    for(int i = nums.length; i >= 1; i--)
+    {
+        for(int number : buckets.get(i))
+        {
+            result[index] = number;
+            index++;
+
+            if(index == k)
+            {
+                return result;
+            }
+        }
+    }
+
+    return result;
+}
 
     public static void main(String[] args) 
     {
