@@ -24,11 +24,31 @@ Constraints:
 
 package DSAProblems;
 
+import java.util.HashSet;
+
 public class LeetCode217ContainsDuplicate
 {
+    public static boolean containsDuplicate(int[] nums) {
+
+        HashSet<Integer> set = new HashSet<>();
+
+        for (int index = 0; index < nums.length; index++) {
+
+            // If element already exists, duplicate found
+            if (set.contains(nums[index])) {
+                return true;
+            }
+
+            // Add element to HashSet
+            set.add(nums[index]);
+        }
+
+        return false;
+    }
+    
     public static void main(String[] args) 
     {
-
+        
         
     }
     
