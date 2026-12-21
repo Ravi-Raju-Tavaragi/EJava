@@ -45,11 +45,23 @@ public class LeetCode217ContainsDuplicate
 
         return false;
     }
-    
+
     public static void main(String[] args) 
     {
-        
-        
+        int[] nums1 = {1, 2, 3, 1};
+
+        int[] nums2 = {1, 2, 3, 4};
+
+        int[] nums3 = {1, 1, 1, 3, 3, 4, 3, 2, 4, 2};
+
+        System.out.println("Example 1: "
+                + containsDuplicate(nums1));
+
+        System.out.println("Example 2: "
+                + containsDuplicate(nums2));
+
+        System.out.println("Example 3: "
+                + containsDuplicate(nums3));
     }
     
 }
