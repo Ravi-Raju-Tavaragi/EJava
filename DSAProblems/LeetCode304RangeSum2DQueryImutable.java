@@ -34,9 +34,54 @@ package DSAProblems;
 
 public class LeetCode304RangeSum2DQueryImutable
 {
+     int[][] prefixSum;
+
+    // Constructor
+    public LeetCode304RangeSum2DQueryImutable(int[][] matrix) {
+
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+
+        prefixSum = new int[rows + 1][cols + 1];
+
+        // Build 2D Prefix Sum Matrix
+        for (int row = 1; row <= rows; row++) {
+
+            for (int col = 1; col <= cols; col++) {
+
+                prefixSum[row][col] =
+                        matrix[row - 1][col - 1]
+                        + prefixSum[row - 1][col]
+                        + prefixSum[row][col - 1]
+                        - prefixSum[row - 1][col - 1];
+            }
+        }
+    }
+
+    // Calculate sum of a given rectangle
+    public int sumRegion(int row1, int col1,
+                         int row2, int col2) {
+
+        row1++;
+        col1++;
+        row2++;
+        col2++;
+
+        int totalSum = prefixSum[row2][col2];
+
+        int topSum = prefixSum[row1 - 1][col2];
+
+        int leftSum = prefixSum[row2][col1 - 1];
+
+        int overlapSum = prefixSum[row1 - 1][col1 - 1];
+
+        return totalSum - topSum - leftSum + overlapSum;
+    }
+
+
     public static void main(String[] args) 
     {
-
+        
         
     }
     
