@@ -30,12 +30,95 @@ At most 104 calls will be made to put, get, and remove.
 */
 package DSAProblems;
 
-public class LeetCode706DesignHashMap
-{
 
+class MyHashMap {
 
-    public static void main(String[] args) 
-    {
+    class Node {
+        int key;
+        int value;
+        Node next;
+
+        Node(int key, int value) {
+            this.key = key;
+            this.value = value;
+            this.next = null;
+        }
     }
-    
+
+    Node[] buckets;
+    int size = 1000;
+
+    public MyHashMap() {
+        buckets = new Node[size];
+    }
+
+    // Insert or update key-value pair
+    public void put(int key, int value) {
+
+        int index = key % size;
+
+        Node current = buckets[index];
+
+        while (current != null) {
+
+            if (current.key == key) {
+                current.value = value;
+                return;
+            }
+
+            current = current.next;
+        }
+
+        Node newNode = new Node(key, value);
+
+        newNode.next = buckets[index];
+
+        buckets[index] = newNode;
+    }
+
+    // Get value using key
+    public int get(int key) {
+
+        int index = key % size;
+
+        Node current = buckets[index];
+
+        while (current != null) {
+
+            if (current.key == key) {
+                return current.value;
+            }
+
+            current = current.next;
+        }
+
+        return -1;
+    }
+
+    // Remove key-value pair
+    public void remove(int key) {
+
+        int index = key % size;
+
+        Node current = buckets[index];
+        Node previous = null;
+
+        while (current != null) {
+
+            if (current.key == key) {
+
+                if (previous == null) {
+                    buckets[index] = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+
+                return;
+            }
+
+            previous = current;
+            current = current.next;
+        }
+    }
 }
+
