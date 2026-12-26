@@ -27,7 +27,7 @@ package DSAProblems;
 
 
 class Solution {
-    public boolean isPalindrome(String s) {
+    public static boolean isPalindrome(String s) {
 
         int left = 0;
         int right = s.length() - 1;
@@ -64,8 +64,8 @@ class Solution {
 
     public static void main(String[] args) 
     {
-
-        
+        String s = "A man, a plan, a canal: Panama";
+        System.out.println(isPalindrome(s));
     }
     
 }
