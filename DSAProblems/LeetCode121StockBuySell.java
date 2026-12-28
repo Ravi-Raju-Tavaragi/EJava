@@ -21,12 +21,33 @@ Constraints:
 
 package DSAProblems;
 
-public class LeetCode121StockBuySell
-{
+public class LeetCode121StockBuySell {
+    public static int maxProfit(int[] prices) {
 
-    public static void main(String[] args) 
-    {
-        
+        int minPrice = prices[0];
+        int maxProfit = 0;
+
+        for (int day = 1; day < prices.length; day++) {
+
+            if (prices[day] < minPrice) {
+                minPrice = prices[day];
+            }
+
+            else {
+                int profit = prices[day] - minPrice;
+
+                if (profit > maxProfit) {
+                    maxProfit = profit;
+                }
+            }
+        }
+
+        return maxProfit;
     }
-    
+
+    public static void main(String[] args) {
+        int[] prices = {7, 1, 5, 3, 6, 4};
+
+        System.out.println(maxProfit(prices));
+    }
 }
