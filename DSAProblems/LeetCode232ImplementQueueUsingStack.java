@@ -40,10 +40,8 @@ All the calls to pop and peek are valid.
 Follow-up: Can you implement the queue such that each operation is amortized O(1) time complexity? In other words, performing n operations will take overall O(n) time even if one of those operations may take longer.
 */
 package DSAProblems;
-
-public class LeetCode232ImplementQueueUsingStack
-{
-    import java.util.Stack;
+import java.util.Stack;
+public class LeetCode232ImplementQueueUsingStack{
 
 class MyQueue {
 
@@ -97,5 +95,19 @@ class MyQueue {
         }
     }
 
+     public static void main(String[] args) {
+
+       /* MyQueue myQueue = new MyQueue();
+
+        myQueue.push(1);
+        myQueue.push(2);
+
+        System.out.println("Peek: " + myQueue.peek());
+
+        System.out.println("Pop: " + myQueue.pop());
+
+        System.out.println("Empty: " + myQueue.empty());*/
+    }
     
+}
 }
