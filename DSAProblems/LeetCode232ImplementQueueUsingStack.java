@@ -43,5 +43,59 @@ package DSAProblems;
 
 public class LeetCode232ImplementQueueUsingStack
 {
+    import java.util.Stack;
+
+class MyQueue {
+
+    Stack<Integer> inputStack;
+    Stack<Integer> outputStack;
+
+    public MyQueue() {
+
+        inputStack = new Stack<>();
+        outputStack = new Stack<>();
+    }
+
+    // Insert element into queue
+    public void push(int x) {
+
+        inputStack.push(x);
+    }
+
+    // Remove and return front element
+    public int pop() {
+
+        moveElements();
+
+        return outputStack.pop();
+    }
+
+    // Return front element
+    public int peek() {
+
+        moveElements();
+
+        return outputStack.peek();
+    }
+
+    // Check whether queue is empty
+    public boolean empty() {
+
+        return inputStack.isEmpty() &&
+               outputStack.isEmpty();
+    }
+
+    // Transfer elements between stacks
+    private void moveElements() {
+
+        if (outputStack.isEmpty()) {
+
+            while (!inputStack.isEmpty()) {
+
+                outputStack.push(inputStack.pop());
+            }
+        }
+    }
+
     
 }
