@@ -53,8 +53,57 @@ For operations "C" and "D", there will always be at least one previous score on 
 */
 package DSAProblems;
 
+import java.util.Stack;
 public class LeetCode682BaseBallGame
 {
+    public static int calPoints(String[] operations) {
 
+        Stack<Integer> scores = new Stack<>();
+
+        for (String operation : operations) {
+
+            if (operation.equals("C")) {
+
+                scores.pop();
+
+            } else if (operation.equals("D")) {
+
+                int previousScore = scores.peek();
+                scores.push(previousScore * 2);
+
+            } else if (operation.equals("+")) {
+
+                int lastScore = scores.pop();
+                int secondLastScore = scores.peek();
+
+                int newScore = lastScore + secondLastScore;
+
+                scores.push(lastScore);
+                scores.push(newScore);
+
+            } else {
+
+                scores.push(Integer.parseInt(operation));
+
+            }
+        }
+
+        int total = 0;
+
+        for (int score : scores) {
+            total += score;
+        }
+
+        return total;
+    }
+
+    public static void main(String[] args) {
+
+        String[] operations = {"5", "2", "C", "D", "+"};
+
+        int result = calPoints(operations);
+
+        System.out.println("Total Score: " + result);
+    }
     
 }
